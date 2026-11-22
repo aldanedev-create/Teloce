@@ -1,4 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-  <rect x="1" y="1" width="14" height="14" rx="3" fill="#6366f1"/>
-  <path d="M4.2 5.2 L8 11.2 L11.8 5.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">.vel logo for dark backgrounds</title>
+  <desc id="desc">A blue and violet folded V between white code brackets, with the .vel wordmark.</desc>
+  <defs>
+    <linearGradient id="velBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#159BFF"/>
+      <stop offset="1" stop-color="#1747E8"/>
+    </linearGradient>
+    <linearGradient id="velViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D946EF"/>
+      <stop offset="1" stop-color="#6638F5"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#F8FAFC" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 105 62 169l64 64"/>
+    <path d="m386 105 64 64-64 64"/>
+  </g>
+  <path d="M156 70h62c10 0 19 5 24 14l73 126 74-126c5-9 14-14 24-14h54L292 354c-10 17-34 17-44 0L102 70h54Z" fill="url(#velBlue)"/>
+  <path d="m241 210 74 126c10 17 34 17 44 0l80-138h-54l-74 126-70-114Z" fill="url(#velViolet)" opacity=".98"/>
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-weight="800" font-size="112" letter-spacing="-7">
+    <text x="145" y="472" fill="#F8FAFC">vel</text>
+  </g>
+  <circle cx="105" cy="438" r="15" fill="#A855F7"/>
 </svg>

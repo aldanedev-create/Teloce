@@ -9,7 +9,7 @@
  */
 
 import type * as vscode from 'vscode';
-import { isTeloceComponent } from './typescript/blocks.js';
+import { isTeloceComponent } from './sfc/blocks.js';
 
 type DocumentLike = Pick<vscode.TextDocument, 'languageId' | 'getText'> & {
   uri: Pick<vscode.Uri, 'scheme'>;

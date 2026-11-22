@@ -1,0 +1,263 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "teloce.config.json",
+  "description": "Configuration for a teloce-py project.",
+  "type": "object",
+  "properties": {
+    "compiler": {
+      "type": "object",
+      "description": "Compiler options.",
+      "properties": {
+        "source_maps": {
+          "type": "boolean",
+          "description": "Emit source maps."
+        },
+        "minify": {
+          "type": "boolean",
+          "description": "Minify compiled output."
+        },
+        "dev": {
+          "type": "boolean",
+          "description": "Development mode (extra runtime checks)."
+        },
+        "target": {
+          "type": "string",
+          "description": "JavaScript target, e.g. es2020.",
+          "default": "es2020"
+        }
+      },
+      "additionalProperties": true
+    },
+    "build": {
+      "type": "object",
+      "description": "Build options for `teloce build`.",
+      "properties": {
+        "out_dir": {
+          "type": "string",
+          "description": "Where `teloce build` writes output.",
+          "default": "dist"
+        },
+        "static_dir": {
+          "type": "string",
+          "description": "Folder of static source files.",
+          "default": "static"
+        },
+        "clean": {
+          "type": "boolean",
+          "description": "Clean the output folder before building."
+        },
+        "minify": {
+          "type": "boolean",
+          "description": "Minify built assets."
+        },
+        "hash_assets": {
+          "type": "boolean",
+          "description": "Add content hashes to asset file names."
+        },
+        "extract_css": {
+          "type": "boolean",
+          "description": "Extract component CSS into files."
+        },
+        "css_bundle": {
+          "type": "boolean",
+          "description": "Bundle extracted CSS."
+        },
+        "shared_runtime": {
+          "type": "boolean",
+          "description": "Share one runtime between pages."
+        },
+        "direct_dom_updates": {
+          "type": "boolean",
+          "description": "Use direct DOM updates where safe."
+        },
+        "jobs": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Parallel build jobs.",
+          "default": 1
+        },
+        "persistent_workers": {
+          "type": "boolean",
+          "description": "Keep build workers alive between builds."
+        },
+        "strict_dependency_analysis": {
+          "type": "boolean",
+          "description": "Fail on dependencies that cannot be analysed."
+        },
+        "spa": {
+          "description": "Single-page app mode.",
+          "enum": [
+            "auto",
+            true,
+            false
+          ]
+        },
+        "spa_mode": {
+          "type": "string",
+          "enum": [
+            "hash",
+            "history"
+          ],
+          "description": "Router mode."
+        },
+        "spa_base": {
+          "type": "string",
+          "description": "Base path of the app.",
+          "default": "/"
+        },
+        "spa_pages": {
+          "type": [
+            "array",
+            "string",
+            "null"
+          ],
+          "description": "Page components."
+        },
+        "spa_router": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Router module."
+        },
+        "spa_routes": {
+          "type": "object",
+          "description": "Route table."
+        },
+        "lazy_components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Components loaded on demand."
+        },
+        "tree_shake": {
+          "type": "boolean",
+          "description": "Remove unused code."
+        },
+        "bundle": {
+          "type": "boolean",
+          "description": "Bundle JavaScript."
+        },
+        "bundler": {
+          "type": "string",
+          "description": "Bundler to use (e.g. minifyjs, esbuild)."
+        },
+        "minifier": {
+          "type": "string",
+          "description": "Minifier to use."
+        },
+        "code_splitting": {
+          "type": "boolean",
+          "description": "Split bundles into chunks."
+        },
+        "target": {
+          "type": "string",
+          "description": "JavaScript target."
+        },
+        "charset": {
+          "type": "string",
+          "description": "Output charset.",
+          "default": "utf8"
+        },
+        "external": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Modules left external."
+        },
+        "packages": {
+          "type": "string",
+          "description": "How npm packages are handled.",
+          "default": "bundle"
+        },
+        "define": {
+          "type": "object",
+          "description": "Global constant replacements."
+        },
+        "drop": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things to drop from output (e.g. console)."
+        },
+        "ssr": {
+          "type": "boolean",
+          "description": "Server-side render pages."
+        },
+        "static": {
+          "type": "boolean",
+          "description": "Static output only."
+        },
+        "report": {
+          "type": [
+            "string",
+            "boolean"
+          ],
+          "description": "Build report file name, or false.",
+          "default": "build-report.json"
+        },
+        "embed": {
+          "type": "object",
+          "description": "Embeddable build options.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Build an embeddable widget."
+            },
+            "aspect_ratio": {
+              "type": "string"
+            },
+            "remove_chrome": {
+              "type": "boolean",
+              "description": "Strip surrounding page chrome."
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "server": {
+      "type": "object",
+      "description": "Dev server options for `teloce dev`.",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "description": "Dev server port.",
+          "default": 5173
+        },
+        "host": {
+          "type": "string",
+          "description": "Dev server host.",
+          "default": "localhost"
+        },
+        "hmr": {
+          "type": "boolean",
+          "description": "Hot module replacement."
+        }
+      },
+      "additionalProperties": true
+    },
+    "watch": {
+      "type": "object",
+      "description": "File watching options.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Watch for changes."
+        },
+        "debounce": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Milliseconds to wait before rebuilding.",
+          "default": 300
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

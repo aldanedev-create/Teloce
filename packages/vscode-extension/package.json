@@ -2,8 +2,8 @@
   "name": "teloce-vscode",
   "private": true,
   "displayName": "Teloce",
-  "description": "Teloce template language support for VS Code",
-  "version": "0.1.2",
+  "description": "Teloce-Py support: syntax highlighting, diagnostics from the teloce-py compiler, completion, hover, snippets and CLI commands for .vel and component .html files.",
+  "version": "0.2.0",
   "type": "module",
   "publisher": "Flaxon-vscode",
   "icon": "./icons/icons.jpeg",
@@ -58,81 +58,145 @@
     ],
     "commands": [
       {
-        "command": "teloce.format",
-        "title": "Format Teloce Template",
+        "command": "teloce.validate",
+        "title": "Check File",
         "category": "Teloce"
       },
       {
-        "command": "teloce.validate",
-        "title": "Validate Teloce Template",
+        "command": "teloce.dev",
+        "title": "Start Dev Server",
+        "category": "Teloce"
+      },
+      {
+        "command": "teloce.build",
+        "title": "Build",
+        "category": "Teloce"
+      },
+      {
+        "command": "teloce.buildRelease",
+        "title": "Build for Release",
+        "category": "Teloce"
+      },
+      {
+        "command": "teloce.watch",
+        "title": "Watch",
+        "category": "Teloce"
+      },
+      {
+        "command": "teloce.lint",
+        "title": "Lint Project",
+        "category": "Teloce"
+      },
+      {
+        "command": "teloce.lintStrict",
+        "title": "Lint Project (Strict)",
+        "category": "Teloce"
+      },
+      {
+        "command": "teloce.typecheck",
+        "title": "Typecheck",
+        "category": "Teloce"
+      },
+      {
+        "command": "teloce.doctor",
+        "title": "Doctor (Check Setup)",
         "category": "Teloce"
       },
       {
         "command": "teloce.openDebugger",
-        "title": "Open Teloce Debugger",
+        "title": "Open Debug Dashboard",
         "category": "Teloce"
-      },
-      {
-        "command": "teloce.stopDebugger",
-        "title": "Stop Debugger",
-        "category": "Teloce"
-      },
-      {
-        "command": "teloce.copyDebuggerScript",
-        "title": "Copy Debugger Script Tag",
-        "category": "Teloce"
-      }
-    ],
-    "keybindings": [
-      {
-        "command": "teloce.format",
-        "key": "shift+alt+f",
-        "when": "editorLangId == teloce"
       }
     ],
     "configuration": {
       "title": "Teloce",
       "properties": {
-        "teloce.format.indentSize": {
-          "type": "number",
-          "default": 2,
-          "description": "Number of spaces for indentation"
-        },
-        "teloce.format.useTabs": {
-          "type": "boolean",
-          "default": false,
-          "description": "Use tabs instead of spaces"
-        },
         "teloce.validate.enable": {
           "type": "boolean",
           "default": true,
-          "description": "Enable validation"
+          "description": "Check .vel and component .html files with the teloce-py compiler and show problems as you type."
+        },
+        "teloce.diagnostics.level": {
+          "type": "string",
+          "default": "warning",
+          "enum": [
+            "error",
+            "warning",
+            "info",
+            "hint"
+          ],
+          "description": "Lowest severity to show. teloce-py also reports info and hint messages; they are hidden by default."
+        },
+        "teloce.diagnostics.lint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also run the checks from `teloce lint` (loops without a key, empty interpolations, empty template)."
         },
         "teloce.completion.enable": {
           "type": "boolean",
           "default": true,
-          "description": "Enable autocompletion"
+          "description": "Completion for directives, filters, modifiers and your component's own data and methods."
+        },
+        "teloce.python.path": {
+          "type": "string",
+          "default": "",
+          "description": "Python that has teloce-py installed (e.g. .venv/bin/python or \"py -3\"). Empty uses the interpreter selected in the Python extension, then python3/python."
+        },
+        "teloce.cli.command": {
+          "type": "string",
+          "default": "",
+          "description": "Command that runs the teloce CLI, e.g. \"uv run teloce\". Empty runs \"<python> -m teloce\"."
         },
         "teloce.debugger.host": {
           "type": "string",
           "default": "localhost",
-          "description": "Debugger host"
+          "description": "Host for the teloce-py debug dashboard (`teloce debug --host`)."
         },
         "teloce.debugger.port": {
           "type": "number",
           "default": 9000,
-          "description": "Debugger port"
+          "description": "Port for the teloce-py debug dashboard (`teloce debug --port`)."
         },
-        "teloce.typescript.enable": {
+        "teloce.suggestLanguageMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Offer to switch component-style .html files to Teloce language mode. Off by default: .html files stay in VS Code's HTML mode (with all its HTML, CSS and JS features) and still get Teloce completion, hover and diagnostics."
+        },
+        "teloce.autoClosingTags": {
           "type": "boolean",
           "default": true,
-          "description": "Type-check <script lang=\"ts\"> blocks in .vel and component-style .html files, and provide TypeScript hover, completion and go-to-definition there."
+          "description": "In .vel files, insert the closing tag when you type `>` and complete it after `</`."
         },
-        "teloce.typescript.strict": {
+        "teloce.completion.html": {
           "type": "boolean",
           "default": true,
-          "description": "Use TypeScript's strict mode for <script lang=\"ts\"> blocks. A tsconfig.json in the workspace root takes precedence."
+          "description": "In .vel files, offer VS Code's HTML and CSS completion and hover inside <template> and <style>."
         }
+      }
+    },
+    "snippets": [
+      {
+        "language": "teloce",
+        "path": "./snippets/teloce.json"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "teloce.config.json",
+        "url": "./schemas/teloce.config.schema.json"
+      }
+    ],
+    "configurationDefaults": {
+      "emmet.includeLanguages": {
+        "teloce": "html"
+      },
+      "[teloce]": {
+        "editor.quickSuggestions": {
+          "other": true,
+          "comments": false,
+          "strings": true
+        },
+        "editor.suggest.insertMode": "replace"
       }
     }
   },
@@ -144,22 +208,23 @@
     "publish": "vsce publish --no-dependencies",
     "test": "vitest run",
     "test:watch": "vitest",
+    "generate": "python scripts/generate-language-data.py && python scripts/build-grammar.py",
     "test:bundle": "node scripts/smoke-bundle.cjs",
     "test:release": "pnpm run build && pnpm run test && pnpm run test:bundle"
   },
-  "dependencies": {
-    "@teloce/debugger": "workspace:^",
-    "@teloce/language-service": "workspace:^"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^2.32.0",
+    "tm-grammars": "^1.32.22",
     "tsup": "^8.5.0",
-    "typescript": "^5.5.0",
-    "vitest": "^2.0.0"
+    "vitest": "^2.0.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.3.2"
   },
   "activationEvents": [
     "onLanguage:teloce",
-    "onLanguage:html"
+    "onLanguage:html",
+    "workspaceContains:**/teloce.config.json"
   ]
 }

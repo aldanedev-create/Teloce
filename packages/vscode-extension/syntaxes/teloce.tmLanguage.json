@@ -4,125 +4,756 @@
   "scopeName": "source.teloce",
   "patterns": [
     {
-      "name": "meta.tag.teloce",
-      "begin": "(<)([\\w:-]+)",
+      "include": "#comment"
+    },
+    {
+      "begin": "(<)(template)\\b",
       "beginCaptures": {
-        "1": { "name": "punctuation.definition.tag.begin.html" },
-        "2": { "name": "entity.name.tag.html" }
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.template.teloce"
+        }
       },
-      "end": "(/?>)",
+      "end": "(</)(template)\\s*(>)",
       "endCaptures": {
-        "1": { "name": "punctuation.definition.tag.end.html" }
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.template.teloce"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
       },
+      "name": "meta.block.template.teloce",
       "patterns": [
         {
-          "name": "meta.attribute.teloce",
-          "match": "(@\\w+)(=)(['\"])([^'\"]*)(['\"])",
-          "captures": {
-            "1": { "name": "entity.other.attribute-name.event.teloce" },
-            "2": { "name": "punctuation.separator.key-value.html" },
-            "3": { "name": "punctuation.definition.string.begin.html" },
-            "4": { "name": "string.quoted.double.html" },
-            "5": { "name": "punctuation.definition.string.end.html" }
-          }
+          "begin": "\\G",
+          "end": "(>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.block.teloce",
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
         },
         {
-          "name": "meta.attribute.teloce",
-          "match": "(:\\w+)(=)(['\"])([^'\"]*)(['\"])",
-          "captures": {
-            "1": { "name": "entity.other.attribute-name.binding.teloce" },
-            "2": { "name": "punctuation.separator.key-value.html" },
-            "3": { "name": "punctuation.definition.string.begin.html" },
-            "4": { "name": "string.quoted.double.html" },
-            "5": { "name": "punctuation.definition.string.end.html" }
-          }
-        },
-        {
-          "name": "meta.attribute.teloce",
-          "match": "(\\w+)(=)(['\"])([^'\"]*)(['\"])",
-          "captures": {
-            "1": { "name": "entity.other.attribute-name.html" },
-            "2": { "name": "punctuation.separator.key-value.html" },
-            "3": { "name": "punctuation.definition.string.begin.html" },
-            "4": { "name": "string.quoted.double.html" },
-            "5": { "name": "punctuation.definition.string.end.html" }
-          }
+          "begin": "(?<=>)",
+          "end": "(?=</template\\s*>)",
+          "patterns": [
+            {
+              "include": "#template-content"
+            }
+          ]
         }
       ]
     },
     {
-      "name": "meta.interpolation.teloce",
+      "begin": "(<)(script)\\b(?=[^>]*\\blang\\s*=\\s*[\\\"']?(?:ts|tsx|typescript)[\\\"'\\s>])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.script.teloce"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.script.teloce"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
+      },
+      "name": "meta.block.script.teloce",
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": "(>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.block.teloce",
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        },
+        {
+          "begin": "(?<=>)",
+          "end": "(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.typescript source.ts",
+          "patterns": [
+            {
+              "include": "source.ts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(<)(script)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.script.teloce"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.script.teloce"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
+      },
+      "name": "meta.block.script.teloce",
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": "(>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.block.teloce",
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        },
+        {
+          "begin": "(?<=>)",
+          "end": "(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.javascript source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b(?=[^>]*\\blang\\s*=\\s*[\\\"']?scss[\\\"'\\s>])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.style.teloce"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.style.teloce"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
+      },
+      "name": "meta.block.style.teloce",
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": "(>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.block.teloce",
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        },
+        {
+          "begin": "(?<=>)",
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.scss source.css.scss",
+          "patterns": [
+            {
+              "include": "source.css.scss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b(?=[^>]*\\blang\\s*=\\s*[\\\"']?less[\\\"'\\s>])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.style.teloce"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.style.teloce"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
+      },
+      "name": "meta.block.style.teloce",
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": "(>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.block.teloce",
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        },
+        {
+          "begin": "(?<=>)",
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.less source.css.less",
+          "patterns": [
+            {
+              "include": "source.css.less"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.style.teloce"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.block.style.teloce"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
+      },
+      "name": "meta.block.style.teloce",
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": "(>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.block.teloce",
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        },
+        {
+          "begin": "(?<=>)",
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.css source.css",
+          "patterns": [
+            {
+              "include": "source.css"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "include": "#template-content"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "begin": "<!--",
+      "end": "-->",
+      "name": "comment.block.html",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.html"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.html"
+        }
+      }
+    },
+    "entity": {
+      "match": "&(?:#[0-9]+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);",
+      "name": "constant.character.entity.html"
+    },
+    "mustache": {
       "begin": "\\{\\{",
-      "beginCaptures": {
-        "0": { "name": "punctuation.definition.interpolation.begin.teloce" }
-      },
       "end": "\\}\\}",
-      "endCaptures": {
-        "0": { "name": "punctuation.definition.interpolation.end.teloce" }
-      },
-      "patterns": [
-        {
-          "name": "meta.expression.teloce",
-          "match": "(\\w+)(\\.\\w+)?",
-          "captures": {
-            "1": { "name": "variable.other.teloce" },
-            "2": { "name": "variable.other.property.teloce" }
-          }
-        },
-        {
-          "name": "keyword.operator.filter.teloce",
-          "match": "\\|\\s*(\\w+)",
-          "captures": {
-            "1": { "name": "entity.name.function.filter.teloce" }
-          }
-        }
-      ]
-    },
-    {
-      "name": "meta.directive.teloce",
-      "begin": "(<)(for|if|else|show|hide|switch|case)",
+      "name": "meta.interpolation.teloce",
+      "contentName": "meta.embedded.expression.teloce source.js",
       "beginCaptures": {
-        "1": { "name": "punctuation.definition.tag.begin.html" },
-        "2": { "name": "keyword.control.directive.teloce" }
-      },
-      "end": "(/?>)",
-      "endCaptures": {
-        "1": { "name": "punctuation.definition.tag.end.html" }
-      },
-      "patterns": [
-        {
-          "name": "meta.attribute.teloce",
-          "match": "(\\w+)(=)(['\"])([^'\"]*)(['\"])",
-          "captures": {
-            "1": { "name": "entity.other.attribute-name.directive.teloce" },
-            "2": { "name": "punctuation.separator.key-value.html" },
-            "3": { "name": "punctuation.definition.string.begin.html" },
-            "4": { "name": "string.quoted.double.html" },
-            "5": { "name": "punctuation.definition.string.end.html" }
-          }
+        "0": {
+          "name": "punctuation.definition.interpolation.begin.teloce"
         }
-      ]
-    },
-    {
-      "name": "comment.block.documentation.teloce",
-      "begin": "/\\*\\*",
-      "end": "\\*/",
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.interpolation.end.teloce"
+        }
+      },
       "patterns": [
         {
-          "name": "meta.tag.teloce",
-          "match": "@(param|returns|type|typedef|property)",
+          "match": "(?<!\\|)(\\|)(?!\\|)\\s*([A-Za-z_$][\\w$]*)",
           "captures": {
-            "1": { "name": "keyword.other.documentation.teloce" }
+            "1": {
+              "name": "keyword.operator.filter.pipe.teloce"
+            },
+            "2": {
+              "name": "support.function.filter.teloce"
+            }
           }
         },
         {
-          "name": "meta.type.teloce",
-          "match": "{([^}]+)}",
+          "include": "source.js#expression"
+        }
+      ]
+    },
+    "string-plain": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.html",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.html"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.html"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#entity"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.html",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.html"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.html"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#entity"
+            }
+          ]
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "begin": "(v-for|each)\\s*(=)\\s*([\\\"'])",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.[\\w-]+",
+                  "name": "constant.other.modifier.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])(?:v-[\\w-]+|transition|in|out|use|animate)(?![\\w-])",
+                  "name": "entity.other.attribute-name.directive.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])[@:#](?=[\\w-])",
+                  "name": "punctuation.definition.attribute-shorthand.teloce"
+                },
+                {
+                  "match": "(?<=[@:#])[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=[\\w-]):(?=[\\w-])",
+                  "name": "punctuation.separator.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=:)[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                }
+              ]
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.html"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.html"
+            }
+          },
+          "end": "\\3",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.html"
+            }
+          },
+          "name": "meta.attribute.loop.teloce",
+          "contentName": "meta.embedded.expression.teloce source.js",
+          "patterns": [
+            {
+              "match": "\\b(in|of)\\b(?=\\s)",
+              "name": "keyword.operator.loop.teloce"
+            },
+            {
+              "include": "source.js#expression"
+            }
+          ]
+        },
+        {
+          "begin": "(condition)\\s*(=)\\s*([\\\"'])",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.[\\w-]+",
+                  "name": "constant.other.modifier.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])(?:v-[\\w-]+|transition|in|out|use|animate)(?![\\w-])",
+                  "name": "entity.other.attribute-name.directive.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])[@:#](?=[\\w-])",
+                  "name": "punctuation.definition.attribute-shorthand.teloce"
+                },
+                {
+                  "match": "(?<=[@:#])[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=[\\w-]):(?=[\\w-])",
+                  "name": "punctuation.separator.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=:)[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                }
+              ]
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.html"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.html"
+            }
+          },
+          "end": "\\3",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.html"
+            }
+          },
+          "name": "meta.attribute.condition.teloce",
+          "contentName": "meta.embedded.expression.teloce source.js",
+          "patterns": [
+            {
+              "include": "source.js#expression"
+            }
+          ]
+        },
+        {
+          "begin": "((?:@[\\w-]+|v-on:[\\w-]+)(?:\\.[\\w-]+)*)\\s*(=)\\s*([\\\"'])",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.[\\w-]+",
+                  "name": "constant.other.modifier.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])(?:v-[\\w-]+|transition|in|out|use|animate)(?![\\w-])",
+                  "name": "entity.other.attribute-name.directive.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])[@:#](?=[\\w-])",
+                  "name": "punctuation.definition.attribute-shorthand.teloce"
+                },
+                {
+                  "match": "(?<=[@:#])[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=[\\w-]):(?=[\\w-])",
+                  "name": "punctuation.separator.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=:)[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                }
+              ]
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.html"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.html"
+            }
+          },
+          "end": "\\3",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.html"
+            }
+          },
+          "name": "meta.attribute.event.teloce",
+          "contentName": "meta.embedded.expression.teloce source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        },
+        {
+          "begin": "((?:v-[\\w-]+(?::[\\w-]+)?|[:@#][\\w-]+|(?:transition|in|out|use|animate):[\\w-]+)(?:\\.[\\w-]+)*)\\s*(=)\\s*([\\\"'])",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.[\\w-]+",
+                  "name": "constant.other.modifier.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])(?:v-[\\w-]+|transition|in|out|use|animate)(?![\\w-])",
+                  "name": "entity.other.attribute-name.directive.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])[@:#](?=[\\w-])",
+                  "name": "punctuation.definition.attribute-shorthand.teloce"
+                },
+                {
+                  "match": "(?<=[@:#])[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=[\\w-]):(?=[\\w-])",
+                  "name": "punctuation.separator.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=:)[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                }
+              ]
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.html"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.html"
+            }
+          },
+          "end": "\\3",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.html"
+            }
+          },
+          "name": "meta.attribute.directive.teloce",
+          "contentName": "meta.embedded.expression.teloce source.js",
+          "patterns": [
+            {
+              "include": "source.js#expression"
+            }
+          ]
+        },
+        {
+          "match": "(?<![\\w-])((?:v-[\\w-]+(?::[\\w-]+)?|[:@#][\\w-]+|(?:transition|in|out|use|animate):[\\w-]+)(?:\\.[\\w-]+)*)(?![\\w-])",
           "captures": {
-            "1": { "name": "entity.name.type.teloce" }
-          }
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.[\\w-]+",
+                  "name": "constant.other.modifier.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])(?:v-[\\w-]+|transition|in|out|use|animate)(?![\\w-])",
+                  "name": "entity.other.attribute-name.directive.teloce"
+                },
+                {
+                  "match": "(?<![\\w-])[@:#](?=[\\w-])",
+                  "name": "punctuation.definition.attribute-shorthand.teloce"
+                },
+                {
+                  "match": "(?<=[@:#])[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=[\\w-]):(?=[\\w-])",
+                  "name": "punctuation.separator.directive-argument.teloce"
+                },
+                {
+                  "match": "(?<=:)[\\w-]+",
+                  "name": "variable.parameter.directive-argument.teloce"
+                }
+              ]
+            }
+          },
+          "name": "meta.attribute.directive.teloce"
+        },
+        {
+          "match": "(?<![\\w-])(poll-target|live-target|poll|live|interval|item-height|overscan)(?![\\w-])",
+          "name": "entity.other.attribute-name.teloce.special"
+        },
+        {
+          "match": "[^\\s=\\\"'<>/]+",
+          "name": "entity.other.attribute-name.html"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.html"
+        },
+        {
+          "include": "#string-plain"
+        }
+      ]
+    },
+    "tag-name": {
+      "patterns": [
+        {
+          "match": "(?<![\\w.:-])(?:if|for|else)(?![\\w.:-])",
+          "name": "entity.name.tag.control.teloce"
+        },
+        {
+          "match": "(?<![\\w.:-])slot(?![\\w.:-])",
+          "name": "entity.name.tag.slot.teloce"
+        },
+        {
+          "match": "(?<![\\w.:-])[A-Z][\\w.-]*",
+          "name": "entity.name.tag.component.teloce"
+        },
+        {
+          "match": "[\\w:.-]+",
+          "name": "entity.name.tag.html"
+        }
+      ]
+    },
+    "template-content": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#mustache"
+        },
+        {
+          "begin": "(<)([A-Za-z][\\w:.-]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.html"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#tag-name"
+                }
+              ]
+            }
+          },
+          "end": "(/?>)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.teloce",
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        },
+        {
+          "match": "(</)([A-Za-z][\\w:.-]*)\\s*(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.html"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#tag-name"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "name": "meta.tag.teloce"
+        },
+        {
+          "include": "#entity"
         }
       ]
     }
-  ]
+  }
 }

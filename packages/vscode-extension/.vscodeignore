@@ -1,16 +1,13 @@
-.vscode/**
-.vscode-test/**
-src/**
-.gitignore
-.yarnrc
-vsc-extension-quickstart.md
-**/tsconfig.json
-**/.eslintrc.json
-**/*.map
-**/*.ts
-# Ship only the bundle and TypeScript's lib files (no source maps: the bundle
-# includes TypeScript, so its map is ~14 MB).
+# Ship only what the extension needs at runtime.
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!License
+!language-configuration.json
 !dist/extension.cjs
-!dist/ts-lib/**
-!dist/dashboard/**
-scripts/**
+!python/check.py
+!syntaxes/*.json
+!snippets/*.json
+!schemas/*.json
+!icons/**

@@ -3,6 +3,7 @@ import { Position, Range, Uri } from './vscode';
 /** Just enough of vscode.TextDocument for the providers. */
 export class FakeDocument {
   readonly uri: Uri;
+  version = 1;
   constructor(
     private text: string,
     public readonly languageId: string,
@@ -29,6 +30,7 @@ export class FakeDocument {
 
   setText(text: string): void {
     this.text = text;
+    this.version++;
   }
 
   offsetAt(position: Position): number {

@@ -27,10 +27,14 @@ export const workspace = {
   getConfiguration: vi.fn(() => ({
     get: vi.fn(),
     update: vi.fn(),
+    inspect: vi.fn(),
   })),
   onDidChangeConfiguration: noopEvent(),
   getWorkspaceFolder: vi.fn((): { uri: Uri } | undefined => undefined),
   textDocuments: [] as unknown[],
+  registerTextDocumentContentProvider: vi.fn(() => ({ dispose: vi.fn() })),
+  asRelativePath: vi.fn((u: { fsPath: string }) => u.fsPath),
+  workspaceFolders: undefined as unknown,
   onDidOpenTextDocument: noopEvent(),
   onDidChangeTextDocument: noopEvent(),
   onDidCloseTextDocument: noopEvent(),
@@ -77,6 +81,12 @@ export class Uri {
   ) {}
   static file(fsPath: string): Uri {
     return new Uri('file', fsPath);
+  }
+  static from(parts: { scheme: string; path?: string; query?: string }): Uri {
+    const u = new Uri(parts.scheme, parts.path ?? '');
+    (u as unknown as { query: string }).query = parts.query ?? '';
+    (u as unknown as { path: string }).path = parts.path ?? '';
+    return u;
   }
   static parse(value: string): Uri {
     return new Uri(value.split(':')[0], value);
@@ -259,3 +269,45 @@ export const commands = {
 
 languages.registerDocumentFormattingEditProvider = vi.fn(() => noopDisposable());
 languages.registerDocumentSymbolProvider = vi.fn(() => noopDisposable());
+
+/** Extensions by id; tests set e.g. `extensionsById['ms-python.python'] = {...}`. */
+export const extensionsById: Record<string, unknown> = {};
+export const extensions = {
+  getExtension: vi.fn((id: string) => extensionsById[id]),
+};
+
+export enum ConfigurationTarget {
+  Global = 1,
+  Workspace = 2,
+  WorkspaceFolder = 3,
+}
+
+export enum StatusBarAlignment {
+  Left = 1,
+  Right = 2,
+}
+
+languages.setTextDocumentLanguage = vi.fn(async (doc: { languageId: string }, id: string) => {
+  doc.languageId = id;
+  return doc;
+});
+
+(window as Record<string, unknown>).onDidChangeActiveTextEditor = vi.fn(() => ({ dispose: vi.fn() }));
+(window as Record<string, unknown>).terminals = [];
+(window as Record<string, unknown>).createStatusBarItem = vi.fn(() => ({ show: vi.fn(), hide: vi.fn(), dispose: vi.fn(), text: '', tooltip: '', command: '' }));
+(window as Record<string, unknown>).activeTextEditor = undefined;
+(env as Record<string, unknown>).shell = '/bin/bash';
+
+export class EventEmitter<T> {
+  private listeners: ((e: T) => void)[] = [];
+  event = (l: (e: T) => void) => {
+    this.listeners.push(l);
+    return { dispose: () => (this.listeners = this.listeners.filter((x) => x !== l)) };
+  };
+  fire(e: T): void {
+    for (const l of this.listeners) l(e);
+  }
+  dispose(): void {
+    this.listeners = [];
+  }
+}
