@@ -1,0 +1,21 @@
+diff a/packages/vscode-extension/package.json b/packages/vscode-extension/package.json	(rejected hunks)
+@@ -6,7 +6,7 @@
+   "version": "0.2.0",
+   "type": "module",
+   "publisher": "Flaxon-vscode",
+-  "icon": "./icons/icon.png",
++  "icon": "./icons/icons.jpeg",
+   "license": "MIT",
+   "repository": {
+     "type": "git",
+@@ -231,9 +236,5 @@
+     "onLanguage:teloce",
+     "onLanguage:html",
+     "workspaceContains:**/teloce.config.json"
+-  ],
+-  "galleryBanner": {
+-    "color": "#312e81",
+-    "theme": "dark"
+-  }
++  ]
+ }

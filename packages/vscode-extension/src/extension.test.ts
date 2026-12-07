@@ -4,6 +4,13 @@ import * as vscode from 'vscode';
 import { createdCollections, registeredCommands } from '../__mocks__/vscode';
 import { activate, deactivate } from './extension.js';
 
+vi.mock('vscode-languageclient/node', () => ({
+  LanguageClient: class {
+    start = vi.fn(async () => {});
+    stop = vi.fn(async () => {});
+  },
+}));
+
 const context = () => ({ subscriptions: [] as { dispose(): void }[], extensionPath: os.tmpdir() });
 const SELECTOR = [{ language: 'teloce' }, { language: 'html', scheme: 'file' }];
 
@@ -34,6 +41,15 @@ describe('activate', () => {
 
   it('registers no formatter (teloce-py has none) so HTML users are never asked to pick one', () => {
     expect((vscode.languages as Record<string, unknown>).registerDocumentFormattingEditProvider).not.toHaveBeenCalled?.();
+  });
+
+  it('starts the Teloce language server and disposes it with the extension', () => {
+    const c = context();
+    activate(c as never);
+    const spy = vi.fn();
+    c.subscriptions.forEach((s) => spy(typeof s.dispose));
+    expect(spy).toHaveBeenCalled();
+    expect(() => c.subscriptions.forEach((s) => s.dispose())).not.toThrow();
   });
 
   it('creates the teloce diagnostics collection', () => {

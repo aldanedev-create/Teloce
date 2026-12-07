@@ -1,0 +1,10 @@
+diff a/packages/vscode-extension/CHANGELOG.md b/packages/vscode-extension/CHANGELOG.md	(rejected hunks)
+@@ -16,7 +16,7 @@ Refocused on teloce-py.
+   auto-closing tags (`<div>` adds `</div>`, `</` completes the name).
+ - Component `.html` files stay in VS Code's HTML mode (keeping all its features) and get Teloce completion, hover and
+   diagnostics on top. Switching them to Teloce mode is opt-in (`teloce.suggestLanguageMode`).
+-- New logo: a gradient tile with a V and a spark, as a crisp 256 px PNG extension icon and redrawn 16 px `.vel` file icons for light and dark themes.
+ - Python and virtual environments: finds your project's `.venv` / `venv` / activated environment automatically, resolves the Python extension's environment folder to its real executable, and keeps looking when an interpreter lacks teloce-py (the global Python no longer hides the project venv). **Teloce: Show Output** and the status bar tell you which Python is used.
++- Language server (small, Python, stdlib only): go to definition for components, component hover (props and events), props/events and component-name completion, and checks for missing component files and missing required props.
+ - Removed: the TypeScript checker (use `teloce typecheck`), the embedded debugger, the formatter and the dependency on
+   the JavaScript `@teloce/language-service`. The bundle is ~76 KB (was ~9.5 MB).

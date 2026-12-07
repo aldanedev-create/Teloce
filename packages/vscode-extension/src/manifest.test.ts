@@ -78,6 +78,9 @@ describe('defaults for new users', () => {
   it('keeps .html files in HTML mode unless the user opts in', () => {
     expect(settings['teloce.suggestLanguageMode'].default).toBe(false);
   });
+  it('runs the language server by default, with a setting to turn it off', () => {
+    expect(settings['teloce.server.enable'].default).toBe(true);
+  });
   it('has auto-closing tags and HTML forwarding on by default', () => {
     expect(settings['teloce.autoClosingTags'].default).toBe(true);
     expect(settings['teloce.completion.html'].default).toBe(true);
@@ -170,11 +173,18 @@ describe('config schema', () => {
 describe('packaging rules', () => {
   const ignore = read('.vscodeignore');
   it('ships the bundle, the python helper, grammar, snippets, schema and icons', () => {
-    for (const line of ['!dist/extension.cjs', '!python/check.py', '!syntaxes/*.json', '!snippets/*.json', '!schemas/*.json', '!icons/**', '!language-configuration.json']) expect(ignore).toContain(line);
+    for (const line of ['!dist/extension.cjs', '!python/check.py', '!python/teloce_ls.py', '!syntaxes/*.json', '!snippets/*.json', '!schemas/*.json', '!icons/**', '!language-configuration.json']) expect(ignore).toContain(line);
   });
   it('excludes everything else by default (no maps, scripts or tests)', () => {
     expect(ignore.split('\n')[1]).toBe('**');
     expect(ignore).not.toMatch(/^!dist\/\*\*/m);
   });
-  it('the python helper exists', () => expect(exists('python/check.py')).toBe(true));
+  it('the python helper and the language server exist', () => {
+    expect(exists('python/check.py')).toBe(true);
+    expect(exists('python/teloce_ls.py')).toBe(true);
+  });
+  it('the language server needs nothing but the Python standard library', () => {
+    const imports = [...read('python/teloce_ls.py').matchAll(/^(?:import|from)\s+([\w.]+)/gm)].map((m) => m[1].split('.')[0]);
+    expect(imports.sort()).toEqual(['bisect', 'json', 'os', 're', 'sys', 'urllib'].concat(['pathlib']).sort());
+  });
 });

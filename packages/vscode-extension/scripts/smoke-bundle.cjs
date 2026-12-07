@@ -66,7 +66,9 @@ const vscode = new Proxy({
   }, { get: (t, k) => (k in t ? t[k] : () => noop()) }),
   workspace: {
     textDocuments: [unclosed, htmlComponent, shell],
-    getConfiguration: () => ({ get: (_k, d) => d, update() {}, inspect() {} }),
+    // the language-server client needs the real vscode, so it is switched off here and
+    // the packaged server is checked by a direct handshake below
+    getConfiguration: (section) => ({ get: (k, d) => (section === 'teloce.server' && k === 'enable' ? false : d), update() {}, inspect() {} }),
     getWorkspaceFolder: () => ({ uri: { fsPath: tmp } }), workspaceFolders: [{ uri: { fsPath: tmp } }],
     registerTextDocumentContentProvider: () => noop(),
     onDidOpenTextDocument: ev(), onDidChangeTextDocument: ev(), onDidCloseTextDocument: ev(), onDidSaveTextDocument: ev(), onDidChangeConfiguration: ev(),
@@ -115,6 +117,18 @@ setTimeout(async () => {
   check(terminalLines.some((l) => /-m teloce debug --host localhost --port 9000$/.test(l)), 'Open Debug Dashboard runs `teloce debug`');
   check(terminalLines.some((l) => /-m teloce build$/.test(l)), 'Build runs `teloce build`');
   check(!sent.some((m) => /not installed|couldn't find Python/.test(m)), 'no "teloce-py missing" warning (real teloce-py was found)');
+
+  // The packaged language server: start it from the copied folder and do the LSP handshake.
+  const server = require('node:child_process').spawn('python3', [path.join(tmp, 'python', 'teloce_ls.py')]);
+  const reply = await new Promise((resolve) => {
+    let out = '';
+    server.stdout.on('data', (d) => { out += d; if (/\r\n\r\n/.test(out) && out.includes('teloce-ls')) resolve(out); });
+    setTimeout(() => resolve(out), 4000);
+    const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { capabilities: {} } });
+    server.stdin.write(`Content-Length: ${Buffer.byteLength(body)}\r\n\r\n${body}`);
+  });
+  check(/"name": "teloce-ls"/.test(reply) && /definitionProvider/.test(reply), 'language server: the packaged server answers the LSP handshake');
+  server.kill();
 
   context.subscriptions.forEach((s) => { try { s.dispose(); } catch { /* ignore */ } });
   fs.rmSync(tmp, { recursive: true, force: true });

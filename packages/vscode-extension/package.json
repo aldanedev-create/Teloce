@@ -171,6 +171,11 @@
           "type": "boolean",
           "default": true,
           "description": "In .vel files, offer VS Code's HTML and CSS completion and hover inside <template> and <style>."
+        },
+        "teloce.server.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the Teloce language server (a small Python program): go to definition for components, component hover, props and events completion, and checks for missing component files and required props."
         }
       }
     },
@@ -212,13 +217,13 @@
     "test:bundle": "node scripts/smoke-bundle.cjs",
     "test:release": "pnpm run build && pnpm run test && pnpm run test:bundle"
   },
-  "dependencies": {},
   "devDependencies": {
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^2.32.0",
     "tm-grammars": "^1.32.22",
     "tsup": "^8.5.0",
     "vitest": "^2.0.0",
+    "vscode-languageclient": "^11.0.1",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.3.2"
   },

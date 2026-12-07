@@ -1,0 +1,9 @@
+diff a/packages/vscode-extension/src/extension.ts b/packages/vscode-extension/src/extension.ts	(rejected hunks)
+@@ -15,6 +15,7 @@ import { TeloceLanguageProvider } from './language/provider.js';
+ import { pythonExtensionPath } from './python/pythonExtension.js';
+ import { TeloceSymbolProvider } from './providers/symbols.js';
+ import { createLogger } from './log.js';
++import { TeloceServer } from './server/client.js';
+ import { registerStatusBar } from './statusBar.js';
+ 
+ const SELECTOR: vscode.DocumentSelector = [{ language: 'teloce' }, { language: 'html', scheme: 'file' }];

@@ -7,8 +7,10 @@ export default defineConfig({
   format: ['cjs'],
   platform: 'node',
   target: 'node18',
+  // The language-server client is bundled (the .vsix ships without node_modules).
+  noExternal: ['vscode-languageclient'],
   external: ['vscode'],
   sourcemap: true,
   clean: true,
-  minify: false,
+  minify: true,
 });

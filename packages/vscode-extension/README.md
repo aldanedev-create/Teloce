@@ -34,6 +34,18 @@ place even though teloce-py reports positions relative to the script / style blo
 - **Emmet** works in `.vel` files (`ul>li*3` + Tab).
 - **Auto-closing tags** in `.vel` files: typing `<div>` adds `</div>`, and typing `</` completes the open tag's name.
 
+**Language server** (a small Python program, `python/teloce_ls.py`, standard library only; runs with your project's
+Python so it works in a virtual environment, and does not need teloce-py):
+- **Go to definition** from `<UserCard>` (or `<user-card>`), from `import UserCard from './UserCard.vel'`, or from the
+  imported name, to that file.
+- **Hover** a component tag to see that component's props (type, required, default) and events.
+- **Completion**: imported components after `<`, and inside `<UserCard ` its props (`:title`, required ones first)
+  and events (`@change`), skipping the ones already on the tag.
+- **Checks teloce-py's compiler does not make**: an import of a component file that does not exist (error), and
+  required props that were not passed (warning; skipped when you use `v-bind="..."`).
+- It reads components you have open (unsaved edits count), so the checks follow what you type.
+- Turn it off with `teloce.server.enable`. It does not provide JavaScript/TypeScript completion.
+
 **Snippets** (`vel`, `vif`, `vfor`, `vmodel`, `transition`, `poll`, `live`, `props`, `computed`, ...) and a JSON schema
 for `teloce.config.json`.
 
@@ -66,6 +78,7 @@ features come from the forwarding described above.
 | `teloce.diagnostics.lint` | `true` | Also run `teloce lint` checks |
 | `teloce.completion.enable` | `true` | Completion |
 | `teloce.python.path` | | Python with teloce-py (e.g. `.venv/bin/python`) |
+| `teloce.server.enable` | `true` | Run the language server |
 | `teloce.cli.command` | | Override, e.g. `uv run teloce` |
 | `teloce.debugger.host` / `port` | `localhost` / `9000` | For `teloce debug` |
 | `teloce.suggestLanguageMode` | `false` | Offer Teloce mode for component `.html` (opt-in) |

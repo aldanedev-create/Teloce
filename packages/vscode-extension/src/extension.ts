@@ -39,6 +39,12 @@ export function activate(context: vscode.ExtensionContext) {
   diagnostics.register();
   context.subscriptions.push(diagnostics);
 
+  // The Teloce language server (python/teloce_ls.py): go to definition, component hover,
+  // props/events completion and cross-file checks.
+  const server = new TeloceServer({ extensionPath: context.extensionPath, pythonExtensionPath, log: logger.log });
+  server.register();
+  context.subscriptions.push(server);
+
   registerCommands(context, diagnostics, pythonExtensionPath);
   registerStatusBar(context, diagnostics);
 
