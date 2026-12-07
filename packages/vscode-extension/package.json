@@ -3,7 +3,7 @@
   "private": true,
   "displayName": "Teloce",
   "description": "Teloce-Py support: syntax highlighting, diagnostics from the teloce-py compiler, completion, hover, snippets and CLI commands for .vel and component .html files.",
-  "version": "0.2.0",
+  "version": "0.2.5",
   "type": "module",
   "publisher": "Flaxon-vscode",
   "icon": "./icons/icons.jpeg",
